@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRINTING PRESS DEFUSER</title>
+<meta name="claude:search" content="Retro pixel-art browser quiz game set in a dark printing factory. The player defuses six bombs on a printing press within 180 seconds by answering four-choice questions on typesetting, DTP and printing. Red, blue, yellow and green answer buttons, keyboard 1-4, three wrong answers per bomb cause an explosion.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" class="state-title">
+
+  <!-- 上部HUD -->
+  <header id="hud">
+    <div class="hud-title">PRINTING PRESS DEFUSER</div>
+    <div id="timer" class="hud-box">TIME <span id="timeVal">3:00</span></div>
+    <div id="count" class="hud-box">DEFUSED <span id="countVal">0</span>/6</div>
+  </header>
+
+  <!-- 左：印刷機と爆弾 -->
+  <section id="left">
+    <div id="lightL" class="light"></div>
+    <div id="lightR" class="light"></div>
+    <div id="press"></div>
+    <div id="bombs"></div>
+  </section>
+
+  <!-- 右：クイズ -->
+  <section id="right">
+    <div id="quiz">
+      <div id="qmeta">-</div>
+      <div id="qtext"></div>
+    </div>
+    <div id="answers">
+      <button class="ans c0" data-i="0"><span class="key">1</span><span class="col">赤</span><span class="txt"></span></button>
+      <button class="ans c1" data-i="1"><span class="key">2</span><span class="col">青</span><span class="txt"></span></button>
+      <button class="ans c2" data-i="2"><span class="key">3</span><span class="col">黄</span><span class="txt"></span></button>
+      <button class="ans c3" data-i="3"><span class="key">4</span><span class="col">緑</span><span class="txt"></span></button>
+    </div>
+    <div id="feedback"></div>
+  </section>
+
+  <!-- 下部ステータス -->
+  <footer id="status">
+    <span id="statusMsg">STANDBY</span>
+    <span class="help">回答：クリック / キー 1〜4　｜　1爆弾につき3回目の誤答で爆発</span>
+  </footer>
+
+  <div id="boom"></div>
+  <div id="flash"></div>
+
+  <!-- オーバーレイ画面 -->
+  <div id="screen-title" class="screen">
+    <div class="logo"></div>
+    <div class="logo-text">PRINTING PRESS DEFUSER</div>
+    <p class="lead">深夜の印刷工場。輪転を止めるには、印刷機に仕掛けられた<b>6個の爆弾</b>を解除せよ。</p>
+    <ul class="rules">
+      <li>制限時間 <b>180秒</b>／爆弾1個につき<b>4択クイズ1問</b></li>
+      <li>誤答は1個につき2回まで。<b class="red">3回目で爆発</b>→ゲームオーバー</li>
+      <li>組版・DTP・印刷知識。後半ほど難しくなる</li>
+    </ul>
+    <button class="btn" id="btnStart">START <small>(Enter)</small></button>
+  </div>
+
+  <div id="screen-clear" class="screen">
+    <div class="big safe">SYSTEM SAFE</div>
+    <p>全爆弾解除！ 印刷機は停止した。</p>
+    <p id="clearInfo"></p>
+    <button class="btn" data-retry>RETRY <small>(Enter)</small></button>
+  </div>
+
+  <div id="screen-over" class="screen">
+    <div class="big danger">GAME OVER</div>
+    <p id="overReason"></p>
+    <div id="overDetail"></div>
+    <button class="btn" data-retry>RETRY <small>(Enter)</small></button>
+  </div>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
