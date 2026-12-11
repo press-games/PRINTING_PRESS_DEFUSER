@@ -2,7 +2,10 @@
 
 深夜の印刷工場で、印刷機に仕掛けられた6個の爆弾を組版・DTP・印刷知識の4択クイズで解除するブラウザゲーム。
 
-## 起動方法
+## 今すぐ遊ぶ
+**https://press-games.github.io/PRINTING_PRESS_DEFUSER/** （GitHub Pages）
+
+## 起動方法（ローカル）
 1. このフォルダ一式をそのまま置く
 2. `index.html` をPCブラウザ（Chrome / Edge 推奨）で開く
 
