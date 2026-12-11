@@ -18,6 +18,14 @@ body {
 }
 .pix { image-rendering: pixelated; }
 
+/* ニッパー型マウスカーソル（ホットスポット＝刃先） */
+:root {
+  --cur-normal: url(assets/cursor_normal.png) 4 7, crosshair;
+  --cur-cut: url(assets/cursor_cut.png) 4 10, pointer;
+  --cur-wait: url(assets/cursor_wait.png) 3 12, wait;
+}
+#stage { cursor: var(--cur-normal); }
+
 /* ---------- HUD ---------- */
 #hud {
   position: absolute; left: 0; top: 0; width: 960px; height: 44px;
@@ -98,7 +106,7 @@ body {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 .ans {
-  position: relative; height: 60px; border: 0; cursor: pointer;
+  position: relative; height: 60px; border: 0; cursor: var(--cur-cut);
   font: inherit; color: #fff; text-align: left;
   display: flex; align-items: center; gap: 6px; padding: 10px 10px 4px;
   background: center / 100% 100% no-repeat; image-rendering: pixelated;
@@ -111,7 +119,7 @@ body {
 .ans.c3 { background-color: #16a34a; background-image: url(assets/answer_green.png); }
 .ans:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
 .ans:active:not(:disabled) { transform: translateY(1px); }
-.ans:disabled { cursor: default; }
+.ans:disabled, .busy .ans { cursor: var(--cur-wait); }
 .ans.wrong { filter: grayscale(1) brightness(.45); }
 .ans.correct { outline: 4px solid #6fdc8c; filter: brightness(1.15); }
 .ans .key {
@@ -180,7 +188,7 @@ body {
 .rules { list-style: none; font-size: 15px; line-height: 1.8; color: #c9d1d9; }
 .red { color: #ff5a5f; }
 .btn {
-  font: inherit; font-size: 22px; padding: 10px 34px; cursor: pointer; color: #0b0f14;
+  font: inherit; font-size: 22px; padding: 10px 34px; cursor: var(--cur-cut); color: #0b0f14;
   background: #f2c94c; border: 0; box-shadow: 0 5px 0 #8a6d1a, 0 0 0 3px #0b0f14;
 }
 .btn:hover { filter: brightness(1.1); }

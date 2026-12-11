@@ -90,6 +90,7 @@
   // ---------- 画面状態 ----------
   function setState(s) {
     G.state = s;
+    if (s !== "playing") stage.classList.remove("busy");
     stage.classList.remove("state-title", "state-playing", "state-clear", "state-gameover");
     stage.classList.add("state-" + s);
   }
@@ -106,7 +107,7 @@
     G.bombs = qs.map(function (q) { return { status: "armed", wrong: 0, q: q }; });
     G.endAt = performance.now() + TIME_LIMIT * 1000;
 
-    stage.classList.remove("warn30", "warn10", "stopped", "safe-mode", "shake");
+    stage.classList.remove("warn30", "warn10", "stopped", "safe-mode", "shake", "busy");
     els.boom.style.display = "none";
     els.feedback.className = "";
     els.feedback.innerHTML = "";
@@ -154,6 +155,7 @@
     els.feedback.className = "";
     els.feedback.innerHTML = '<span class="head">誤答残り ' + (MAX_WRONG - 1 - b.wrong) + ' 回まで許容</span><br>正しい選択肢を選んで起爆回路を切断せよ。';
     G.locked = false;
+    stage.classList.remove("busy");
   }
 
   // ---------- 回答処理 ----------
@@ -162,6 +164,7 @@
     var btn = answerBtns[i];
     if (!btn || btn.disabled) return;
     G.locked = true; // 二重判定防止
+    stage.classList.add("busy");
 
     var b = G.bombs[G.current];
     if (i === b.q.correctIndex) {
@@ -219,7 +222,7 @@
     els.feedback.innerHTML = '<span class="head">× 誤答 ' + b.wrong + '/' + MAX_WRONG + '</span><br>' +
       (b.wrong === MAX_WRONG - 1 ? "警告：次に間違えると爆発する！" : "起爆カウンターが進んだ。別の選択肢を試せ。");
     setStatus("WARNING: 誤答 " + b.wrong + "/" + MAX_WRONG);
-    later(450, function () { G.locked = false; });
+    later(450, function () { G.locked = false; stage.classList.remove("busy"); });
   }
 
   // ---------- 演出 ----------
