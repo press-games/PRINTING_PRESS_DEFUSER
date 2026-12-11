@@ -51,7 +51,9 @@ docs/claude_code_prompt.md    実装指示（原本）
 - 残り30秒：警告灯高速点滅＋赤いビネット／残り10秒：タイマー点滅強調
 - 画像はCSS背景で表示し、読込失敗時は単色で代替表示（進行は止まらない）
 - マウスカーソルはニッパー型（`assets/cursor_*.png`、48px、ホットスポット＝刃先）
-  - 通常：`cursor_normal.png`／ボタン上：`cursor_cut.png`（火花）／判定待ち・無効ボタン上：`cursor_wait.png`（砂時計）
+  - 通常：`cursor_normal.png`／ボタン上：`cursor_hover.png`（刃を開いた形）
+  - クリック中：`cursor_cut.png`（火花）。短いクリックでも最低250ms表示
+  - 判定待ち・無効ボタン上：`cursor_wait.png`（砂時計）
   - 画像が読めない環境では標準カーソル（crosshair / pointer / wait）に戻る
 
 ## テスト結果（2026-12-11、Chrome ヘッドレス自動テスト：21/21 PASS）

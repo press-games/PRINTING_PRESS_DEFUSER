@@ -346,6 +346,25 @@
     if (e.target.closest && e.target.closest("button")) e.preventDefault();
   });
 
+  // クリック時にカーソルを「切断」に切り替える（短いクリックでも見えるよう最低250ms表示）
+  var PRESS_MIN_MS = 250;
+  var pressStart = 0, pressTimer = 0;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    clearTimeout(pressTimer);
+    pressStart = performance.now();
+    stage.classList.add("pressing");
+  });
+  function releasePress() {
+    if (!stage.classList.contains("pressing")) return;
+    var rest = Math.max(0, PRESS_MIN_MS - (performance.now() - pressStart));
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () { stage.classList.remove("pressing"); }, rest);
+  }
+  window.addEventListener("pointerup", releasePress);
+  window.addEventListener("pointercancel", releasePress);
+  window.addEventListener("blur", releasePress);
+
   // ---------- 960x540 レスポンシブ拡縮 ----------
   function fit() {
     var s = Math.min(window.innerWidth / 960, window.innerHeight / 540);
