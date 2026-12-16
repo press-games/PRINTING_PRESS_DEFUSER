@@ -193,7 +193,7 @@ body {
   width: 560px; height: 120px; display: flex; align-items: center; justify-content: center;
   background: #1d242e url(assets/title_logo_pixel_panel.png) center / 100% 100% no-repeat; image-rendering: pixelated;
 }
-.logo-text { font-size: 44px; line-height: 1.1; color: #f2c94c; letter-spacing: 4px; text-shadow: 3px 3px 0 #7a2b16; margin-top: -84px; padding: 6px 18px; background: #0b0f14; border: 3px solid #2b3440; }
+.logo-text { font-size: 44px; line-height: 1.1; color: #f2c94c; letter-spacing: 4px; text-shadow: 3px 3px 0 #7a2b16; margin-top: 0; padding: 6px 18px; background: #0b0f14; border: 3px solid #2b3440; }
 #screen-clear { background: rgba(5, 7, 10, .62); }
 .lead { font-size: 17px; }
 .rules { list-style: none; font-size: 15px; line-height: 1.8; color: #c9d1d9; }
@@ -254,7 +254,7 @@ body {
 /* タイトル・クリア・ゲームオーバー画面 */
 .portrait .screen { padding: 24px 12px; gap: 20px; }
 .portrait .logo { width: 500px; height: 107px; }
-.portrait .logo-text { font-size: 32px; margin-top: -78px; letter-spacing: 2px; }
+.portrait .logo-text { font-size: 32px; margin-top: 0; letter-spacing: 2px; }
 .portrait .lead { font-size: 22px; line-height: 1.55; text-wrap: balance; max-width: 490px; }
 .portrait .rules { font-size: 20px; line-height: 1.7; }
 .portrait .big { font-size: 56px; letter-spacing: 3px; }
