@@ -17,7 +17,13 @@ body {
   image-rendering: pixelated;
   overflow: hidden;
   user-select: none;
+  /* 日本語は文節（<wbr>の位置）でのみ改行。収まらない長い語だけ折り返す */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
 }
+/* 文節（js/game.js の phrase() が生成）は途中で改行しない */
+.ph { white-space: nowrap; }
 .pix { image-rendering: pixelated; }
 
 /* ニッパー型マウスカーソル（ホットスポット＝刃先） */

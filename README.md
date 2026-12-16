@@ -37,6 +37,7 @@ index.html                画面構成
 style.css                 レイアウト・演出（横960x540／縦540x960、pixelated表示）
 js/game.js                ゲームロジック（状態管理・タイマー・判定・演出）
 js/questions.js           問題データ34問（初級10／中級14／上級10）
+js/vendor/budoux-ja.js    日本語の文節区切り（BudouX v0.10.5、Apache License 2.0）
 assets/                   ドット絵素材（制作キット同梱）
 docs/requirements_summary.md  要件まとめ
 docs/game_requirements.md     要件定義（原本）
@@ -56,6 +57,7 @@ docs/claude_code_prompt.md    実装指示（原本）
 - リトライ時はタイマー・誤答数・爆弾状態・問題履歴を初期化し、旧ゲームの遅延処理も無効化
 - 残り30秒：警告灯高速点滅＋赤いビネット／残り10秒：タイマー点滅強調
 - 画像はCSS背景で表示し、読込失敗時は単色で代替表示（進行は止まらない）
+- 日本語は単語の途中で改行しない：[BudouX](https://github.com/google/budoux) で文節に分け、文節ごとに改行禁止の `<span class="ph">` で包み、境界にだけ `<wbr>` を入れる（`js/game.js` の `phrase()`、CSS は `word-break: keep-all`）。長すぎる文節は「・」でも区切る。問題を追加しても自動で適用される
 - マウスカーソルはニッパー型（`assets/cursor_*.png`、48px、ホットスポット＝刃先）
   - 通常：`cursor_normal.png`／ボタン上：`cursor_hover.png`（刃を開いた形）
   - クリック中：`cursor_cut.png`（火花）。短いクリックでも最低250ms表示

@@ -56,6 +56,46 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
 
+  // 日本語を単語の途中で改行させない：BudouXで文節に分け、
+  // 各文節を改行しない<span class="ph">で包み、文節の境界にだけ<wbr>を入れる。
+  // BudouXが長すぎる1文節を返した場合は「・」の後でも区切る。
+  // それでも1行に収まらない長い文節（PH_MAX字超）は通常の折り返しに任せる。
+  var phraser = window.BudouxJa || null;
+  var PH_MAX = 14;
+  function splitPhrases(text) {
+    var out = [];
+    phraser.parse(text).forEach(function (seg) {
+      if (seg.length <= PH_MAX) { out.push(seg); return; }
+      seg.replace(/・/g, "・\n").split("\n").forEach(function (s) { if (s) out.push(s); });
+    });
+    return out;
+  }
+  function phrase(el) {
+    if (!phraser || !el) return el;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.parentNode.classList && n.parentNode.classList.contains("ph")) continue; // 処理済み
+      if (n.nodeValue.trim()) nodes.push(n);
+    }
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      splitPhrases(t.nodeValue).forEach(function (seg, i) {
+        if (i) frag.appendChild(document.createElement("wbr"));
+        if (seg.length <= PH_MAX) {
+          var sp = document.createElement("span");
+          sp.className = "ph";
+          sp.textContent = seg;
+          frag.appendChild(sp);
+        } else {
+          frag.appendChild(document.createTextNode(seg));
+        }
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    return el;
+  }
+  function setText(el, text) { el.textContent = text; return phrase(el); }
+
   // 選択肢をシャッフルし、正解indexを追従させたコピーを返す
   function prepareQuestion(q) {
     var order = shuffle([0, 1, 2, 3]);
@@ -118,7 +158,7 @@
     setStatus("爆弾 1 の解除を開始せよ");
   }
 
-  function setStatus(msg) { els.statusMsg.textContent = msg; }
+  function setStatus(msg) { setText(els.statusMsg, msg); }
 
   // ---------- 描画 ----------
   function renderHud() {
@@ -146,14 +186,16 @@
     var q = b.q;
     els.qmeta.innerHTML = '<span class="diff d' + q.difficulty + '">' + DIFF_NAME[q.difficulty] + "</span>" +
       "BOMB " + (G.current + 1) + "/" + BOMB_COUNT + "　｜　" + esc(q.category);
-    els.qtext.textContent = q.question;
+    phrase(els.qmeta);
+    setText(els.qtext, q.question);
     answerBtns.forEach(function (btn, i) {
-      btn.querySelector(".txt").textContent = q.options[i];
+      setText(btn.querySelector(".txt"), q.options[i]);
       btn.disabled = false;
       btn.classList.remove("wrong", "correct");
     });
     els.feedback.className = "";
     els.feedback.innerHTML = '<span class="head">誤答残り ' + (MAX_WRONG - 1 - b.wrong) + ' 回まで許容</span><br>正しい選択肢を選んで起爆回路を切断せよ。';
+    phrase(els.feedback);
     G.locked = false;
     stage.classList.remove("busy");
   }
@@ -180,6 +222,7 @@
     answerBtns.forEach(function (x) { x.disabled = true; });
     els.feedback.className = "ok";
     els.feedback.innerHTML = '<span class="head">◎ 正解！ BOMB ' + (G.current + 1) + ' 解除</span><br>' + esc(b.q.explanation);
+    phrase(els.feedback);
     setStatus("BOMB " + (G.current + 1) + " DEFUSED");
     renderHud();
     renderBombs();
@@ -212,6 +255,7 @@
       answerBtns.forEach(function (x) { x.disabled = true; });
       els.feedback.className = "ng";
       els.feedback.innerHTML = '<span class="head">× 3回目の誤答 ― 起爆！</span>';
+      phrase(els.feedback);
       setStatus("BOMB " + (G.current + 1) + " EXPLODED");
       renderBombs();
       var bombEl = els.bombs.children[G.current];
@@ -221,6 +265,7 @@
     els.feedback.className = "ng";
     els.feedback.innerHTML = '<span class="head">× 誤答 ' + b.wrong + '/' + MAX_WRONG + '</span><br>' +
       (b.wrong === MAX_WRONG - 1 ? "警告：次に間違えると爆発する！" : "起爆カウンターが進んだ。別の選択肢を試せ。");
+    phrase(els.feedback);
     setStatus("WARNING: 誤答 " + b.wrong + "/" + MAX_WRONG);
     later(450, function () { G.locked = false; stage.classList.remove("busy"); });
   }
@@ -275,7 +320,7 @@
     renderBombs();
     var used = TIME_LIMIT - Math.max(0, G.timeLeft);
     var miss = G.bombs.reduce(function (s, b) { return s + b.wrong; }, 0);
-    els.clearInfo.textContent = "残り時間 " + fmtTime(G.timeLeft) + "（解除 " + Math.floor(used) + " 秒）／誤答 " + miss + " 回";
+    setText(els.clearInfo, "残り時間 " + fmtTime(G.timeLeft) + "（解除 " + Math.floor(used) + " 秒）／誤答 " + miss + " 回");
     setStatus("SYSTEM SAFE ― 全爆弾解除");
   }
 
@@ -285,14 +330,15 @@
     setState("gameover");
     renderBombs();
     if (reason === "time") {
-      els.overReason.textContent = "TIME UP ― 印刷機が爆発した。（解除 " + G.bombs.filter(function (b) { return b.status === "defused"; }).length + "/6）";
+      setText(els.overReason, "TIME UP ― 印刷機が爆発した。（解除 " + G.bombs.filter(function (b) { return b.status === "defused"; }).length + "/6）");
     } else {
-      els.overReason.textContent = "BOMB " + (G.current + 1) + " が爆発した。（3回誤答）";
+      setText(els.overReason, "BOMB " + (G.current + 1) + " が爆発した。（3回誤答）");
     }
     var q = G.bombs[G.current] && G.bombs[G.current].q;
     els.overDetail.innerHTML = q
       ? "Q. " + esc(q.question) + "<br>正解：<b>" + esc(q.options[q.correctIndex]) + "</b><br>" + esc(q.explanation)
       : "";
+    phrase(els.overDetail);
     setStatus("GAME OVER");
   }
 
@@ -305,6 +351,7 @@
     renderBombs();
     els.feedback.className = "ng";
     els.feedback.innerHTML = '<span class="head">TIME UP ― 印刷機 臨界！</span>';
+    phrase(els.feedback);
     explodeAt(document.getElementById("press"), 1200, function () { gameOver("time"); });
   }
 
@@ -377,6 +424,7 @@
   fit();
 
   // ---------- 初期化 ----------
+  Array.prototype.forEach.call(document.querySelectorAll(".lead, .rules li, .help, .help-touch, #screen-clear > p, #screen-over > p"), phrase);
   setState("title");
   G.bombs = []; for (var i = 0; i < BOMB_COUNT; i++) G.bombs.push({ status: "armed", wrong: 0, q: null });
   renderBombs();
@@ -384,7 +432,7 @@
 
   // テスト・デバッグ用（ゲーム進行には不使用）
   window.__PPD = {
-    G: G, answer: answer, start: startGame,
+    G: G, answer: answer, start: startGame, phrase: phrase,
     setTimeLeft: function (sec) { G.endAt = performance.now() + sec * 1000; }
   };
 })();
