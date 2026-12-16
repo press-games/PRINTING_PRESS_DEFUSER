@@ -213,40 +213,47 @@ body {
    上から：HUD / 印刷機＋爆弾 / 問題 / 回答4段 / フィードバック / ステータス
    ================================================================ */
 .help-touch { display: none; color: #8b97a5; }
+/* 文字サイズはスマホ実寸（約0.72倍に縮小）で本文16px前後になるよう設定 */
 #stage.portrait { width: 540px; height: 960px; }
-.portrait #hud { width: 540px; height: 72px; flex-wrap: wrap; align-content: center; gap: 4px 8px; padding: 6px 12px; }
-.portrait .hud-title { flex: 0 0 100%; font-size: 16px; line-height: 20px; text-align: center; }
-.portrait .hud-box { flex: 1; min-width: 0; font-size: 20px; padding: 2px 8px; }
+.portrait #hud { width: 540px; height: 72px; flex-wrap: wrap; align-content: center; gap: 2px 8px; padding: 4px 12px; }
+.portrait .hud-title { flex: 0 0 100%; font-size: 18px; line-height: 22px; text-align: center; }
+.portrait .hud-box { flex: 1; min-width: 0; font-size: 24px; line-height: 32px; padding: 0 8px; }
 
-.portrait #left { left: 0; top: 78px; width: 540px; height: 300px; }
-.portrait #press { left: 135px; top: 4px; width: 270px; height: 193px; }
-.portrait #lightL { left: 44px; top: 30px; }
-.portrait #lightR { right: 44px; left: auto; top: 30px; }
-.portrait #bombs { left: 10px; top: 202px; width: 520px; height: 98px; gap: 2px; }
-.portrait .bomb .img { width: 54px; height: 54px; }
-.portrait .bomb .label { font-size: 12px; margin-top: 2px; }
-.portrait .bomb .tag { font-size: 11px; height: 14px; }
-.portrait .pip { width: 11px; height: 11px; }
+.portrait #left { left: 0; top: 76px; width: 540px; height: 262px; }
+.portrait #press { left: 165px; top: 2px; width: 210px; height: 150px; }
+.portrait #lightL { left: 60px; top: 22px; }
+.portrait #lightR { right: 60px; left: auto; top: 22px; }
+.portrait #bombs { left: 6px; top: 156px; width: 528px; height: 106px; gap: 2px; }
+.portrait .bomb .img { width: 50px; height: 50px; }
+.portrait .bomb .label { font-size: 15px; line-height: 18px; margin-top: 2px; }
+.portrait .bomb .tag { font-size: 14px; line-height: 17px; height: 17px; }
+.portrait .pip { width: 13px; height: 13px; }
 
-.portrait #right { left: 12px; top: 384px; width: 516px; height: 540px; }
-.portrait #quiz { width: 516px; height: 172px; padding: 6px 18px 14px; }
-.portrait #qtext { margin-top: 18px; font-size: 19px; line-height: 1.5; min-height: 110px; }
-.portrait #answers { top: 180px; width: 516px; grid-template-columns: 1fr; gap: 7px; }
-.portrait .ans { height: 62px; padding: 10px 14px 4px; }
-.portrait .ans .txt { font-size: 17px; }
-.portrait .ans .key { width: 30px; height: 30px; line-height: 26px; font-size: 18px; }
-.portrait #feedback { top: 457px; width: 516px; height: 80px; font-size: 14px; }
+.portrait #right { left: 12px; top: 344px; width: 516px; height: 578px; }
+.portrait #quiz { width: 516px; height: 196px; padding: 4px 16px 12px; }
+.portrait #qmeta { font-size: 16px; height: 26px; line-height: 26px; }
+.portrait #qtext { margin-top: 16px; font-size: 24px; line-height: 1.42; min-height: 0; }
+.portrait #answers { top: 204px; width: 516px; grid-template-columns: 1fr; gap: 6px; }
+.portrait .ans { height: 59px; padding: 10px 12px 4px; gap: 8px; }
+.portrait .ans .txt { font-size: 22px; line-height: 1.2; }
+.portrait .ans .col { font-size: 14px; width: 18px; }
+.portrait .ans .key { width: 34px; height: 34px; line-height: 30px; font-size: 22px; }
+.portrait #feedback { top: 460px; width: 516px; height: 118px; font-size: 18px; line-height: 1.4; padding: 6px 12px; }
+.portrait #feedback .head { font-size: 20px; }
 
-.portrait #status { width: 540px; height: 34px; justify-content: center; gap: 16px; font-size: 13px; }
+.portrait #status { width: 540px; height: 38px; justify-content: center; gap: 14px; font-size: 16px; }
 .portrait .help { display: none; }
 .portrait .help-touch { display: inline; }
 
-.portrait .screen { padding: 24px 20px; gap: 16px; }
+/* タイトル・クリア・ゲームオーバー画面 */
+.portrait .screen { padding: 24px 12px; gap: 20px; }
 .portrait .logo { width: 500px; height: 107px; }
-.portrait .logo-text { font-size: 30px; margin-top: -76px; letter-spacing: 2px; }
-.portrait .lead { font-size: 16px; line-height: 1.6; }
-.portrait .rules { font-size: 15px; }
-.portrait .big { font-size: 46px; letter-spacing: 3px; }
-.portrait #overDetail { max-width: 490px; }
-.portrait .lead { text-wrap: balance; max-width: 470px; }
+.portrait .logo-text { font-size: 32px; margin-top: -78px; letter-spacing: 2px; }
+.portrait .lead { font-size: 22px; line-height: 1.55; text-wrap: balance; max-width: 490px; }
+.portrait .rules { font-size: 20px; line-height: 1.7; }
+.portrait .big { font-size: 56px; letter-spacing: 3px; }
+.portrait #screen-clear p, .portrait #screen-over p { font-size: 22px; line-height: 1.5; }
+.portrait #overDetail { max-width: 500px; width: 100%; font-size: 18px; line-height: 1.55; }
+/* スタート／リトライは横幅いっぱい */
+.portrait .btn { align-self: stretch; width: 100%; font-size: 34px; padding: 18px 0; margin-top: 8px; }
 .portrait .btn small { display: none; }
