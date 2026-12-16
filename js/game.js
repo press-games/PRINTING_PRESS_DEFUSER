@@ -241,7 +241,7 @@
   // 指定要素の中心で爆発フレームを再生（画像が無くても色付き矩形で進行）
   function explodeAt(el, duration, done) {
     var sr = stage.getBoundingClientRect();
-    var scale = sr.width / 960;
+    var scale = sr.width / stage.offsetWidth; // 横960 / 縦540 どちらでも
     var r = el ? el.getBoundingClientRect() : sr;
     var size = Math.max(160, Math.min(380, (r.width / scale) * 1.3));
     var cx = (r.left - sr.left + r.width / 2) / scale;
@@ -365,9 +365,12 @@
   window.addEventListener("pointercancel", releasePress);
   window.addEventListener("blur", releasePress);
 
-  // ---------- 960x540 レスポンシブ拡縮 ----------
+  // ---------- レスポンシブ拡縮：横長 960x540 / 縦長 540x960 を自動切替 ----------
   function fit() {
-    var s = Math.min(window.innerWidth / 960, window.innerHeight / 540);
+    var portrait = window.innerHeight > window.innerWidth;
+    stage.classList.toggle("portrait", portrait);
+    var W = portrait ? 540 : 960, H = portrait ? 960 : 540;
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
     stage.style.setProperty("--scale", s);
   }
   window.addEventListener("resize", fit);

@@ -6,9 +6,12 @@
 <title>PRINTING PRESS DEFUSER</title>
 <meta name="claude:search" content="Retro pixel-art browser quiz game set in a dark printing factory. The player defuses six bombs on a printing press within 180 seconds by answering four-choice questions on typesetting, DTP and printing. Red, blue, yellow and green answer buttons, keyboard 1-4, three wrong answers per bomb cause an explosion.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="wrap">
 <div id="stage" class="state-title">
 
   <!-- 上部HUD -->
@@ -45,6 +48,7 @@
   <footer id="status">
     <span id="statusMsg">STANDBY</span>
     <span class="help">回答：クリック / キー 1〜4　｜　1爆弾につき3回目の誤答で爆発</span>
+    <span class="help-touch">タップで回答　｜　3回目の誤答で爆発</span>
   </footer>
 
   <div id="boom"></div>
@@ -78,6 +82,7 @@
   </div>
 </div>
 
+</div>
 <script src="js/questions.js"></script>
 <script src="js/game.js"></script>
 </body>
